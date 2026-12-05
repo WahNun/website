@@ -4782,8 +4782,15 @@ function PageAISupport({ nav, tickets, onRefresh, onResolve, onUnresolve, onInPr
  {filtered.map(ticket => {
  const isExpanded = expandedTicketId === ticket.id
  const reply = ticketReply[ticket.id] || ''
- const ageHours = ticket.status === 'open' && !ticket.claimedBy ? (Date.now() - new Date(ticket.unclaimedSince ?? ticket.timestamp.replace(' · ', 'T').replace(/(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/, '$1T$2:00')).getTime()) / 36e5 : 0
- const ageLabel = ageHours > 72 ? `${Math.floor(ageHours / 24)}d unclaimed` : ageHours > 24 ? `${Math.floor(ageHours / 24)}d unclaimed` : ageHours > 2 ? `${Math.floor(ageHours)}h unclaimed` : ''
+ const ageHours = (() => {
+ const raw = ticket.unclaimedSince ?? ticket.timestamp
+ const parsed = new Date(String(raw).replace(' · ', 'T').replace(/(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/, '$1T$2:00'))
+ const ms = Date.now() - parsed.getTime()
+ return Number.isFinite(ms) && ms > 0 ? ms / 36e5 : 0
+ })()
+ const ageDays = ageHours / 24
+ const ageTone = ticket.status === 'resolved' || ageDays < 3 ? 'var(--flag-ok)' : ageDays < 14 ? 'var(--flag-warn)' : 'var(--flag-alert)'
+ const ageLabel = ticket.status === 'resolved' ? '' : ageDays >= 1 ? `${Math.floor(ageDays)}d` : ageHours >= 1 ? `${Math.floor(ageHours)}h` : ''
  const displayName = (ticket.name || '').trim() || ticket.email || 'Visitor'
  const preview = (ticket.message || '').replace(/\s+/g, ' ').trim()
  const sourceParts = ticket.preferredChannel === 'internal' ? ['Internal'] : ticket.preferredChannel === 'form_submission' ? ['Form'] : ticket.preferredChannel === 'whatsapp' ? ['Bot', 'WhatsApp'] : ['Bot', 'Email']
@@ -4874,9 +4881,9 @@ function PageAISupport({ nav, tickets, onRefresh, onResolve, onUnresolve, onInPr
  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px', flexWrap: 'wrap' }}>
  <span style={{ fontSize: '15px', fontWeight: 500, color: 'var(--text)', letterSpacing: '-0.01em' }}>{displayName}</span>
  {sourceParts.map(label => <span key={label} style={chipStyle}>{label}</span>)}
- <span style={{ ...chipStyle, display: 'inline-flex', alignItems: 'center', gap: '6px', color: ticket.status === 'resolved' ? 'var(--flag-ok)' : ageHours > 24 ? 'var(--flag-alert)' : 'var(--flag-warn)' }}><span aria-hidden style={{ width: '7px', height: '7px', borderRadius: '50%', background: 'currentColor' }} />{statusLabel}</span>
+ <span style={{ ...chipStyle, display: 'inline-flex', alignItems: 'center', gap: '6px', color: ageTone }}><span aria-hidden style={{ width: '7px', height: '7px', borderRadius: '50%', background: 'currentColor' }} />{statusLabel}</span>
  {ticket.claimedBy && <span style={{ fontSize: '14px', color: 'var(--muted)' }}>{ticket.claimedBy}</span>}
- {ageLabel && <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '14px', color: ageHours > 24 ? 'var(--flag-alert)' : 'var(--flag-warn)' }}><span aria-hidden style={{ width: '7px', height: '7px', borderRadius: '50%', background: 'currentColor' }} />{ageLabel}</span>}
+ {ageLabel && <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '14px', color: ageTone }}><span aria-hidden style={{ width: '7px', height: '7px', borderRadius: '50%', background: 'currentColor' }} />{ageLabel}</span>}
  {unread > 0 && <span style={chipStyle}>{unread} new</span>}
  </div>
  <div style={{ fontSize: '14px', color: 'var(--text)', lineHeight: 1.45, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', marginBottom: '6px' }}>{preview || 'No message yet'}</div>
