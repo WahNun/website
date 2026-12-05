@@ -687,7 +687,7 @@ function BookInner() {
  </ul>
  <div style={{ fontSize: '14px', fontWeight: 500, letterSpacing: '.08em', textTransform: 'uppercase', color: s.muted, marginBottom: '10px' }}>Who is diving?</div>
  <div style={{ marginBottom: '18px' }}>{requestFields(true)}</div>
- <button type="button" disabled={!mainNameReady || !otherNamesReady} onClick={ackRequest} style={{ width: '100%', padding: '14px', borderRadius: 'var(--radius-control)', border: 'none', background: mainNameReady && otherNamesReady ? s.accent : 'rgba(255,255,255,.08)', color: mainNameReady && otherNamesReady ? 'var(--bg)' : s.muted, fontSize: '15px', fontWeight: 500, fontFamily: s.font, cursor: mainNameReady && otherNamesReady ? 'pointer' : 'default' }}>
+ <button type="button" disabled={!mainNameReady || !otherNamesReady} onClick={ackRequest} style={{ width: '100%', padding: '14px', borderRadius: 'var(--radius-control)', border: 'none', background: mainNameReady && otherNamesReady ? s.accent : 'rgba(255,255,255,.08)', color: mainNameReady && otherNamesReady ? 'var(--on-accent)' : s.muted, fontSize: '15px', fontWeight: 500, fontFamily: s.font, cursor: mainNameReady && otherNamesReady ? 'pointer' : 'default' }}>
  {mainNameReady && otherNamesReady ? 'Continue as a request' : guests > 1 && mainNameReady ? 'Enter the names of all guests' : 'Enter your name to continue'}
  </button>
  <button type="button" onClick={() => { setPicked([]); setCourseStart(null); if (productRequest) { setProductId('daily-double-dive'); setRequestAck(false) } }} style={{ width: '100%', marginTop: '8px', background: 'none', border: 'none', color: s.muted, fontSize: '14px', fontFamily: s.font, cursor: 'pointer', textDecoration: 'underline' }}>
@@ -998,7 +998,7 @@ function BookInner() {
  onChange={d => setRefresherDate(d ?? '')}
  />
  <button type="button" onClick={e => closePicker(e, () => setOpenPicker(null))}
- style={{ width: '100%', marginTop: '12px', padding: '12px', borderRadius: 'var(--radius-control)', border: 'none', background: refresherDate ? s.accent : 'rgba(255,255,255,.08)', color: refresherDate ? 'var(--bg)' : s.muted, fontWeight: 500, fontSize: '14px', fontFamily: 'inherit', cursor: 'pointer' }}>
+ style={{ width: '100%', marginTop: '12px', padding: '12px', borderRadius: 'var(--radius-control)', border: 'none', background: refresherDate ? s.accent : 'rgba(255,255,255,.08)', color: refresherDate ? 'var(--on-accent)' : s.muted, fontWeight: 500, fontSize: '14px', fontFamily: 'inherit', cursor: 'pointer' }}>
  {refresherDate ? 'Confirm' : 'Pick a date'}
  </button>
  </div>
@@ -1092,7 +1092,7 @@ function BookInner() {
  />
  )}
  <button type="button" onClick={e => closePicker(e, () => setOpenPicker(null))}
- style={{ width: '100%', marginTop: '12px', padding: '12px', borderRadius: 'var(--radius-control)', border: 'none', background: picked.length === required ? s.accent : 'rgba(255,255,255,.08)', color: picked.length === required ? 'var(--bg)' : s.muted, fontWeight: 500, fontSize: '14px', fontFamily: 'inherit', cursor: 'pointer' }}>
+ style={{ width: '100%', marginTop: '12px', padding: '12px', borderRadius: 'var(--radius-control)', border: 'none', background: picked.length === required ? s.accent : 'rgba(255,255,255,.08)', color: picked.length === required ? 'var(--on-accent)' : s.muted, fontWeight: 500, fontSize: '14px', fontFamily: 'inherit', cursor: 'pointer' }}>
  {picked.length === required ? (lastDayMissing ? 'Confirm — then pick your last day above' : 'Confirm') : isCourse ? 'Pick a start date' : `Pick ${required - picked.length} more day${required - picked.length === 1 ? '' : 's'}`}
  </button>
  </div>

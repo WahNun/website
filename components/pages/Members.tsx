@@ -550,7 +550,7 @@ function PageDashboard({ nav, dayOffset, setDayOffset, userRole }: { nav: (p: Me
  ) : tbdItems.map(r => (
  <div key={r.bookingId} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', padding: '10px 12px', borderRadius: 'var(--radius-control)', background: 'transparent', border: '1px solid var(--line)', marginBottom: '8px' }}>
  <div>
- <div style={{ fontSize: '14px', fontWeight: 500, color: s.text }}> No time slot yet</div>
+ <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '14px', fontWeight: 500, color: 'var(--flag-warn)' }}><span aria-hidden style={{ width: '7px', height: '7px', borderRadius: '50%', background: 'currentColor' }} />No time slot yet</div>
  <div style={{ fontSize: '14px', color: s.muted, marginTop: '2px' }}>Booking {r.bookingId.slice(0, 8).toUpperCase()} · {r.seats} {r.seats === 1 ? 'guest' : 'guests'} · not on any boat</div>
  </div>
  <button type="button" onClick={() => setTbdBookingPopup(r.bookingId)} style={{ background: 'transparent', border: '1px solid var(--line)', color: 'var(--text)', borderRadius: 'var(--radius-control)', padding: '5px 12px', fontSize: '14px', fontWeight: 500, cursor: 'pointer', whiteSpace: 'nowrap' }}>Set AM/PM </button>
@@ -3193,7 +3193,7 @@ function PageFrontOffice({ nav, userRole }: { nav: (p: MemberPage) => void; user
  setFoLoading(false)
  }
  }}
- style={{ width: '100%', padding: '13px', borderRadius: 'var(--radius-control)', border: 'none', background: allPicked && !foLoading && !!foEmail.trim() && !!foPhone.trim() && !!foPayment ? s.accent : 'rgba(255,255,255,.08)', color: allPicked && !foLoading && !!foEmail.trim() && !!foPhone.trim() && !!foPayment ? 'var(--bg)' : s.muted, fontWeight: 500, fontSize: '15px', cursor: allPicked && !foLoading && !!foEmail.trim() && !!foPhone.trim() && !!foPayment ? 'pointer' : 'default', fontFamily: s.font }}
+ style={{ width: '100%', padding: '13px', borderRadius: 'var(--radius-control)', border: 'none', background: allPicked && !foLoading && !!foEmail.trim() && !!foPhone.trim() && !!foPayment ? s.accent : 'rgba(255,255,255,.08)', color: allPicked && !foLoading && !!foEmail.trim() && !!foPhone.trim() && !!foPayment ? 'var(--on-accent)' : s.muted, fontWeight: 500, fontSize: '15px', cursor: allPicked && !foLoading && !!foEmail.trim() && !!foPhone.trim() && !!foPayment ? 'pointer' : 'default', fontFamily: s.font }}
  >
  {foLoading ? (foPayment === 'link' ? 'Generating…' : 'Creating…') : foMissing.length > 0 ? `Missing: ${foMissing.join(' · ')}` : foPayment === 'link' ? ' Generate Payment Link' : 'Create booking & send check-in link'}
  </button>
@@ -4874,9 +4874,9 @@ function PageAISupport({ nav, tickets, onRefresh, onResolve, onUnresolve, onInPr
  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px', flexWrap: 'wrap' }}>
  <span style={{ fontSize: '15px', fontWeight: 500, color: 'var(--text)', letterSpacing: '-0.01em' }}>{displayName}</span>
  {sourceParts.map(label => <span key={label} style={chipStyle}>{label}</span>)}
- <span style={chipStyle}>{statusLabel}</span>
+ <span style={{ ...chipStyle, display: 'inline-flex', alignItems: 'center', gap: '6px', color: ticket.status === 'resolved' ? 'var(--flag-ok)' : ageHours > 24 ? 'var(--flag-alert)' : 'var(--flag-warn)' }}><span aria-hidden style={{ width: '7px', height: '7px', borderRadius: '50%', background: 'currentColor' }} />{statusLabel}</span>
  {ticket.claimedBy && <span style={{ fontSize: '14px', color: 'var(--muted)' }}>{ticket.claimedBy}</span>}
- {ageLabel && <span style={{ fontSize: '14px', color: 'var(--muted)' }}>{ageLabel}</span>}
+ {ageLabel && <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '14px', color: ageHours > 24 ? 'var(--flag-alert)' : 'var(--flag-warn)' }}><span aria-hidden style={{ width: '7px', height: '7px', borderRadius: '50%', background: 'currentColor' }} />{ageLabel}</span>}
  {unread > 0 && <span style={chipStyle}>{unread} new</span>}
  </div>
  <div style={{ fontSize: '14px', color: 'var(--text)', lineHeight: 1.45, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', marginBottom: '6px' }}>{preview || 'No message yet'}</div>
@@ -5095,7 +5095,7 @@ function PageAISupport({ nav, tickets, onRefresh, onResolve, onUnresolve, onInPr
  {ticket.sessionId && (
  <button
  onClick={sendChatReply}
- style={{ padding: '8px 20px', borderRadius: 'var(--radius-control)', border: 'none', background: reply.trim() ? 'var(--text)' : 'rgba(255,255,255,.1)', color: reply.trim() ? 'var(--bg)' : s.muted, fontSize: '14px', fontWeight: 500, cursor: reply.trim() ? 'pointer' : 'default', fontFamily: s.font, transition: 'background .2s' }}>
+ style={{ padding: '8px 20px', borderRadius: 'var(--radius-control)', border: 'none', background: reply.trim() ? 'var(--accent)' : 'rgba(255,255,255,.1)', color: reply.trim() ? 'var(--on-accent)' : s.muted, fontSize: '14px', fontWeight: 500, cursor: reply.trim() ? 'pointer' : 'default', fontFamily: s.font, transition: 'background .2s' }}>
  {ticketReplySending[ticket.id] === 'sending' ? ' Sending…' : ticketReplySending[ticket.id] === 'sent' ? ' Sent in Chat' : ticketReplySending[ticket.id] === 'error' ? ' Error — retry' : ' Send in Chat'}
  </button>
  )}
@@ -5815,7 +5815,7 @@ function PageFinances({ nav }: { nav: (p: MemberPage) => void }) {
  <div style={{ color: s.muted, marginBottom: '2px' }}>BOOKING · PAYMENT</div>
  <div style={{ color: s.text, fontWeight: 500, display: 'flex', gap: '6px', flexWrap: 'wrap', alignItems: 'center' }}>
  <span>{b.status}</span>
- {b.payment_state && <span style={{ padding: '1px 8px', borderRadius: 'var(--radius-control)', fontSize: '14px', border: `1px solid ${PAYMENT_STATE_COLOR[b.payment_state]}55`, background: `${PAYMENT_STATE_COLOR[b.payment_state]}1f`, color: PAYMENT_STATE_COLOR[b.payment_state] }}>{PAYMENT_STATE_LABEL[b.payment_state]}</span>}
+ {b.payment_state && <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '1px 8px', borderRadius: 'var(--radius-control)', fontSize: '14px', border: '1px solid var(--line)', background: 'var(--chip)', color: PAYMENT_STATE_COLOR[b.payment_state] }}><span aria-hidden style={{ width: '7px', height: '7px', borderRadius: '50%', background: PAYMENT_STATE_COLOR[b.payment_state] }} />{PAYMENT_STATE_LABEL[b.payment_state]}</span>}
  </div>
  </div>
  </div>
@@ -8491,7 +8491,7 @@ function PageBoatManagement({ nav }: { nav: (p: MemberPage) => void }) {
 
  <button onClick={() => toggleActive(boat)} disabled={isSavingThis} title={boat.active ? 'Deactivate' : 'Activate'}
  style={{ width: '36px', height: '20px', borderRadius: 'var(--radius-control)', border: 'none', cursor: 'pointer', padding: 0, position: 'relative', background: boat.active ? s.accent : 'rgba(255,255,255,.15)', transition: 'background .2s', flexShrink: 0 }}>
- <span style={{ position: 'absolute', top: '3px', left: boat.active ? '19px' : '3px', width: '14px', height: '14px', borderRadius: '50%', background: boat.active ? 'var(--bg)' : 'rgba(255,255,255,.6)', transition: 'left .2s' }} />
+ <span style={{ position: 'absolute', top: '3px', left: boat.active ? '19px' : '3px', width: '14px', height: '14px', borderRadius: '50%', background: boat.active ? 'var(--on-accent)' : 'rgba(255,255,255,.6)', transition: 'left .2s' }} />
  </button>
 
  <div style={{ flex: 1, minWidth: '140px' }}>

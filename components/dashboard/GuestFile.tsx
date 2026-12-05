@@ -73,7 +73,8 @@ export function FileRow({ k, v, warn }: { k: string; v?: string | null; warn?: b
  return (
  <div style={{ display: 'flex', justifyContent: 'space-between', gap: '14px', fontSize: '14px', padding: '3px 0', lineHeight: 1.6 }}>
  <span style={{ color: s.muted }}>{k}</span>
- <span style={{ color: v ? (warn ? 'var(--text)' : 'var(--accent)') : 'rgba(255,255,255,.25)', fontWeight: v ? 500 : 400, textAlign: 'right', wordBreak: 'break-word' }}>
+ <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'flex-end', gap: '6px', color: v ? (warn ? 'var(--flag-warn)' : 'var(--text)') : 'rgba(255,255,255,.25)', fontWeight: v ? 500 : 400, textAlign: 'right', wordBreak: 'break-word' }}>
+ {warn && v ? <span aria-hidden style={{ width: '7px', height: '7px', borderRadius: '50%', background: 'var(--flag-warn)', flexShrink: 0 }} /> : null}
  {v || '—'}
  </span>
  </div>

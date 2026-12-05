@@ -129,7 +129,7 @@
 .dive-os-root input:focus-visible,
 .dive-os-root select:focus-visible,
 .dive-os-root textarea:focus-visible {
-  outline: 2px solid var(--text) !important;
+  outline: 2px solid var(--accent) !important;
   outline-offset: 2px;
 }
 

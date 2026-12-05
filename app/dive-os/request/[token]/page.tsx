@@ -85,7 +85,7 @@ export default function RequestPage() {
  const canConfirm = summary && summary.status === 'pending' && (summary.request_state === 'approved' || summary.request_state === 'expired')
  const amountDue = summary ? (summary.payment_mode === 'deposit' ? Math.ceil(summary.total_cents / 2) : summary.total_cents) : 0
  const untilLine = summary?.approved_until ? new Date(summary.approved_until).toLocaleString('en-GB', { weekday: 'long', day: '2-digit', month: 'long', hour: '2-digit', minute: '2-digit' }) : null
- const btnPrimary = (disabled: boolean): React.CSSProperties => ({ width: '100%', padding: '15px', borderRadius: 'var(--radius-control)', border: 'none', fontSize: '16px', fontWeight: 500, fontFamily: s.font, cursor: disabled ? 'default' : 'pointer', background: disabled ? 'rgba(255,255,255,.08)' : s.accent, color: disabled ? s.muted : 'var(--bg)' })
+ const btnPrimary = (disabled: boolean): React.CSSProperties => ({ width: '100%', padding: '15px', borderRadius: 'var(--radius-control)', border: 'none', fontSize: '16px', fontWeight: 500, fontFamily: s.font, cursor: disabled ? 'default' : 'pointer', background: disabled ? 'rgba(255,255,255,.08)' : s.accent, color: disabled ? s.muted : 'var(--on-accent)' })
  const box = (color: string, border: string): React.CSSProperties => ({ background: 'transparent', border: `1px solid ${border}`, borderRadius: 'var(--radius-card)', padding: '12px 14px', fontSize: '14px', color, lineHeight: 1.6 })
 
  return (

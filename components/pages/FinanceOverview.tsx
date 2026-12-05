@@ -488,7 +488,7 @@ function Upcoming({ simulationMode, onOpenBooking, isMobile }: { simulationMode:
  </div>
  <div style={{ fontSize: '14px', color: s.muted, marginTop: '2px', display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
  <span>Booking <BookingNo id={u.id} onOpen={onOpenBooking} /></span>
- {u.state && <span style={{ color: PAYMENT_STATE_COLOR[u.state], fontWeight: 500 }}> {PAYMENT_STATE_LABEL[u.state]}</span>}
+ {u.state && <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: PAYMENT_STATE_COLOR[u.state], fontWeight: 500 }}><span aria-hidden style={{ width: '7px', height: '7px', borderRadius: '50%', background: PAYMENT_STATE_COLOR[u.state] }} />{PAYMENT_STATE_LABEL[u.state]}</span>}
  <span>{u.status}</span>
  </div>
  </div>

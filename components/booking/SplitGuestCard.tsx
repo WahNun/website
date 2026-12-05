@@ -259,7 +259,7 @@ export default function SplitGuestCard(p: {
  const row = (open: boolean, done: boolean): React.CSSProperties => ({ border: `1px solid ${open ? 'color-mix(in srgb, var(--text) 50%, transparent)' : done ? 'var(--text)' : 'var(--text)'}`, background: open ? 'color-mix(in srgb, var(--text) 6%, transparent)' : 'rgba(255,255,255,.03)', borderRadius: 'var(--radius-card)', padding: '10px 12px', marginTop: '8px' })
  const opt = (active: boolean, disabled = false): React.CSSProperties => ({ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', width: '100%', textAlign: 'left', padding: '9px 11px', borderRadius: 'var(--radius-control)', border: `1px solid ${active ? 'color-mix(in srgb, var(--text) 50%, transparent)' : 'rgba(255,255,255,.1)'}`, background: active ? 'color-mix(in srgb, var(--text) 10%, transparent)' : 'transparent', color: active ? 'var(--text)' : 'var(--accent)', fontWeight: active ? 500 : 400, fontSize: '14px', cursor: disabled ? 'default' : 'pointer', fontFamily: 'inherit', opacity: disabled ? .45 : 1 })
  const doneBtn = (ok: boolean, txt: string, next?: () => void) => (
- <button type="button" onClick={e => (ok && next) ? next() : closePicker(e, () => setOpenPicker(null))} style={{ width: '100%', marginTop: '10px', padding: '10px', borderRadius: 'var(--radius-control)', border: 'none', background: ok ? s.accent : 'rgba(255,255,255,.08)', color: ok ? 'var(--bg)' : s.muted, fontWeight: 500, fontSize: '14px', fontFamily: 'inherit', cursor: 'pointer' }}>{txt}</button>
+ <button type="button" onClick={e => (ok && next) ? next() : closePicker(e, () => setOpenPicker(null))} style={{ width: '100%', marginTop: '10px', padding: '10px', borderRadius: 'var(--radius-control)', border: 'none', background: ok ? s.accent : 'rgba(255,255,255,.08)', color: ok ? 'var(--on-accent)' : s.muted, fontWeight: 500, fontSize: '14px', fontFamily: 'inherit', cursor: 'pointer' }}>{txt}</button>
  )
 
  const titleLabel = p.extraOf ? (p.total === 1 ? 'Additional product' : `Guest ${p.extraOf} — additional product`) : (p.total === 1 ? 'Your first product' : `Guest ${index + 1} of ${p.total}`)
@@ -517,7 +517,7 @@ export default function SplitGuestCard(p: {
  } catch (err) { console.warn('[card] scroll to next guest failed', err) }
  }, 80)
  }}
- style={{ width: '100%', marginTop: '14px', padding: '11px', borderRadius: 'var(--radius-control)', border: 'none', background: missing ? 'rgba(255,255,255,.08)' : s.accent, color: missing ? s.muted : 'var(--bg)', fontWeight: 500, fontSize: '14px', fontFamily: 'inherit', cursor: missing ? 'default' : 'pointer' }}>
+ style={{ width: '100%', marginTop: '14px', padding: '11px', borderRadius: 'var(--radius-control)', border: 'none', background: missing ? 'rgba(255,255,255,.08)' : s.accent, color: missing ? s.muted : 'var(--on-accent)', fontWeight: 500, fontSize: '14px', fontFamily: 'inherit', cursor: missing ? 'default' : 'pointer' }}>
  {missing ? `Still needed: ${missing}` : 'Done'}
  </button>
  </>

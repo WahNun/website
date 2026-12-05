@@ -113,11 +113,11 @@ type BookingRow = {
 }
 
 const STATUS_META: Record<string, { label: string; color: string; bg: string }> = {
- scheduled: { label: ' SCHEDULED', color: 'var(--muted)', bg: 'rgba(201,194,182,.15)' },
- boarding: { label: ' BOARDING', color: 'var(--text)', bg: 'var(--text)' },
- out: { label: ' OUT', color: 'var(--text)', bg: 'var(--text)' },
- returned: { label: ' DOCKED', color: 'var(--text)', bg: 'var(--text)' },
- cancelled: { label: ' CANCELLED', color: 'var(--muted)', bg: 'color-mix(in srgb, var(--text) 15%, transparent)' },
+ scheduled: { label: 'SCHEDULED', color: 'var(--flag-neutral)', bg: 'var(--chip)' },
+ boarding: { label: 'BOARDING', color: 'var(--flag-warn)', bg: 'var(--chip)' },
+ out: { label: 'OUT', color: 'var(--flag-ok)', bg: 'var(--chip)' },
+ returned: { label: 'DOCKED', color: 'var(--flag-neutral)', bg: 'var(--chip)' },
+ cancelled: { label: 'CANCELLED', color: 'var(--flag-alert)', bg: 'var(--chip)' },
 }
 
 function shortName(full: string | null | undefined): string {
@@ -457,16 +457,16 @@ export default function LiveBoats({
  <span aria-hidden="true" style={{ display: 'inline-block', transition: 'transform .6s', transform: refreshing ? 'rotate(360deg)' : 'none' }}></span>{refreshing ? 'Refreshing…' : 'Refresh'}
  </button>
  <div style={{ display: 'flex', gap: '10px', marginLeft: 'auto', fontSize: '14px', color: s.muted, flexWrap: 'wrap' }}>
- <Legend color="var(--text)" label="checked in" />
- <Legend color="var(--text)" label="medical flag" glyph="!" />
- <Legend color="var(--text)" label="not checked in" />
- <Legend color="var(--text)" label="crew" />
- <Legend color="var(--muted)" label="policy on file, look at proof" glyph="" />
- <Legend color="var(--text)" label="insurance proof to check" glyph="" />
- <Legend color="var(--text)" label="no insurance" glyph="" />
- <Legend color="var(--text)" label="DAN no. missing" glyph="#" />
- <Legend color="var(--text)" label="Refresher required" glyph="" />
- <Legend color="var(--text)" label="under 18" glyph="18" />
+ <Legend color="var(--flag-ok)" label="checked in" />
+ <Legend color="var(--flag-alert)" label="medical flag" />
+ <Legend color="var(--flag-alert)" label="not checked in" />
+ <Legend color="var(--flag-neutral)" label="crew" />
+ <Legend color="var(--flag-neutral)" label="policy on file" />
+ <Legend color="var(--flag-warn)" label="insurance proof to check" />
+ <Legend color="var(--flag-alert)" label="no insurance" />
+ <Legend color="var(--flag-warn)" label="DAN no. missing" />
+ <Legend color="var(--flag-warn)" label="refresher required" />
+ <Legend color="var(--flag-warn)" label="under 18" />
  </div>
  </div>
  {!loaded ? (
@@ -745,7 +745,7 @@ function DiverFile({ seat, onClose, onReload }: { seat: Seat; onClose: () => voi
  flags.push({ tone: 'warn', glyph: '18', label: `Under 18${mAge !== null ? ` · ${mAge} years old` : ''}`, detail: `Depth limit: ${minorDepthLimit(mAge, cu?.experience_level).text}. Check the guardian's consent and brief the diver, then acknowledge.`, actionKey: 'minor' })
  }
 
- const tone = { warn: 'var(--text)', bad: 'var(--text)', ok: 'var(--text)', soft: 'var(--muted)' }
+ const tone = { warn: 'var(--flag-warn)', bad: 'var(--flag-alert)', ok: 'var(--flag-ok)', soft: 'var(--flag-neutral)' }
  const flagBtnState = { dan_policy: danState, insurance: insState, insurance_onsite: onsiteState, medical: medState, refresher: refresherState, minor: minorState }
  const flagBtnLabel = { dan_policy: 'Save DAN policy number', insurance: 'Record policy & mark as seen', insurance_onsite: 'Add day cover to booking', medical: 'Upload proof', refresher: 'Refresher completed ', minor: 'Acknowledge — consent & depth limit checked' }
 
@@ -815,12 +815,12 @@ function DiverFile({ seat, onClose, onReload }: { seat: Seat; onClose: () => voi
  const st = f.actionKey ? flagBtnState[f.actionKey] : null
  return (
  <div key={f.label} style={{
- background: f.tone === 'bad' ? 'transparent' : f.tone === 'soft' ? 'rgba(201,194,182,.07)' : 'transparent',
- border: `1px solid ${f.tone === 'bad' ? 'var(--line)' : f.tone === 'soft' ? 'rgba(201,194,182,.3)' : 'var(--line)'}`,
+ background: 'var(--chip)',
+ border: '1px solid var(--line)',
  borderRadius: 'var(--radius-card)', padding: '10px 13px',
  }}>
- <div style={{ fontSize: '14px', fontWeight: 500, color: tone[f.tone], display: 'flex', alignItems: 'baseline', gap: '7px' }}>
- <span aria-hidden="true" style={{ fontSize: '14px', minWidth: '13px', textAlign: 'center' }}>{f.glyph}</span>
+ <div style={{ fontSize: '14px', fontWeight: 500, color: tone[f.tone], display: 'flex', alignItems: 'center', gap: '7px' }}>
+ <span aria-hidden="true" style={{ width: '7px', height: '7px', borderRadius: '50%', background: tone[f.tone], flexShrink: 0 }} />
  <span>{f.label}</span>
  </div>
  {f.detail && <div style={{ fontSize: '14px', color: 'var(--text)', lineHeight: 1.6, marginTop: '3px', whiteSpace: 'pre-line' }}>{f.detail}</div>}
@@ -1253,14 +1253,10 @@ function DiverFile({ seat, onClose, onReload }: { seat: Seat; onClose: () => voi
 }
 
 
-function Legend({ color, label, glyph }: { color: string; label: string; glyph?: string }) {
+function Legend({ color, label }: { color: string; label: string; glyph?: string }) {
  return (
- <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', whiteSpace: 'nowrap' }}>
- {glyph
- // Versicherung und Auffrischung sind Zeichen auf dem Chip, keine Sitzfarbe.
- // Die Legende muss sie trotzdem erklaeren, sonst raet der Empfang.
- ? <span style={{ color, fontSize: '14px', lineHeight: 1, display: 'inline-block' }}>{glyph}</span>
- : <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: color, display: 'inline-block' }} />}
+ <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', whiteSpace: 'nowrap', color }}>
+ <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: color, display: 'inline-block' }} />
  {label}
  </span>
  )
@@ -1271,14 +1267,14 @@ function seatAlerts(seat: Seat): { label: string; tone: 'warn' | 'bad' | 'med' |
  const out: { label: string; tone: 'warn' | 'bad' | 'med' | 'soft'; glyph: string; color: string }[] = []
  if (seat.placeholder) return out
  // Zeichen und Farben wie in der Legende und auf dem Bootsplan
- if (!seat.checkedIn) out.push({ label: 'Check-in not completed', tone: 'bad', glyph: '', color: 'var(--text)' })
- if (seat.medicalFlag) out.push({ label: 'Medical clearance required', tone: 'med', glyph: '!', color: 'var(--text)' })
- if (seat.insuranceSource === 'none') out.push({ label: 'No insurance — sell day cover', tone: 'bad', glyph: '', color: 'var(--text)' })
- else if (seat.insuranceFlag && seat.insurancePolicyOnFile) out.push({ label: 'Policy on file — look at proof', tone: 'soft', glyph: '', color: 'var(--muted)' })
- else if (seat.insuranceFlag) out.push({ label: 'Insurance proof to check', tone: 'warn', glyph: '', color: 'var(--text)' })
- if (seat.danPolicyOpen) out.push({ label: 'DAN policy no. missing', tone: 'warn', glyph: '#', color: 'var(--text)' })
- if (seat.refresherOpen) out.push({ label: 'Refresher required', tone: 'warn', glyph: '', color: 'var(--text)' })
- if (seat.minorOpen) out.push({ label: `Under 18 · ${seat.minorInfo ?? ''}`.trim(), tone: 'warn', glyph: '18', color: 'var(--text)' })
+ if (!seat.checkedIn) out.push({ label: 'Check-in not completed', tone: 'bad', glyph: '', color: 'var(--flag-alert)' })
+ if (seat.medicalFlag) out.push({ label: 'Medical clearance required', tone: 'med', glyph: '!', color: 'var(--flag-alert)' })
+ if (seat.insuranceSource === 'none') out.push({ label: 'No insurance — sell day cover', tone: 'bad', glyph: '', color: 'var(--flag-alert)' })
+ else if (seat.insuranceFlag && seat.insurancePolicyOnFile) out.push({ label: 'Policy on file — look at proof', tone: 'soft', glyph: '', color: 'var(--flag-neutral)' })
+ else if (seat.insuranceFlag) out.push({ label: 'Insurance proof to check', tone: 'warn', glyph: '', color: 'var(--flag-warn)' })
+ if (seat.danPolicyOpen) out.push({ label: 'DAN policy no. missing', tone: 'warn', glyph: '#', color: 'var(--flag-warn)' })
+ if (seat.refresherOpen) out.push({ label: 'Refresher required', tone: 'warn', glyph: '', color: 'var(--flag-warn)' })
+ if (seat.minorOpen) out.push({ label: `Under 18 · ${seat.minorInfo ?? ''}`.trim(), tone: 'warn', glyph: '18', color: 'var(--flag-warn)' })
  return out
 }
 
@@ -1345,7 +1341,7 @@ function InsuranceCasesCard({ label, seats, onOpen, onSaved }: {
  <div key={`${w.bookingId}-${w.slotIndex}`} style={{ padding: '8px 10px', borderRadius: 'var(--radius-card)', background: 'rgba(18,18,16,.78)', border: '1px solid var(--line)' }}>
  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
  <button type="button" onClick={() => onOpen(w)} style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontFamily: s.font, fontSize: '14px', fontWeight: 500, color: s.text, textAlign: 'left' }}>{w.name}</button>
- {alerts.map(a => <span key={a.label} style={{ fontSize: '14px', fontWeight: 500, padding: '2px 9px', borderRadius: 'var(--radius-control)', background: a.tone === 'bad' ? 'transparent' : a.tone === 'med' ? 'transparent' : 'transparent', color: a.tone === 'bad' ? 'var(--text)' : a.tone === 'med' ? 'var(--text)' : 'var(--text)', border: `1px solid ${a.tone === 'bad' ? 'var(--line)' : a.tone === 'med' ? 'var(--line)' : 'var(--line)'}` }}><span aria-hidden="true" style={{ marginRight: '5px', color: a.color, fontWeight: 500 }}>{a.glyph}</span>{a.label}</span>)}
+ {alerts.map(a => <span key={a.label} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '14px', fontWeight: 500, padding: '2px 9px', borderRadius: 'var(--radius-control)', background: 'var(--chip)', color: a.color, border: '1px solid var(--line)' }}><span aria-hidden style={{ width: '7px', height: '7px', borderRadius: '50%', background: a.color, flexShrink: 0 }} />{a.label}</span>)}
  <span style={{ fontSize: '14px', color: s.muted, marginLeft: 'auto' }}>{boat} · <span style={{ fontFamily: 'var(--font-geist-mono), ui-monospace, monospace' }}>{w.bookingId.slice(0, 8).toUpperCase()}{w.isTest ? ' · TEST' : ''}</span></span>
  </div>
  {w.minorOpen && id && (
@@ -1409,27 +1405,24 @@ function BoatCard({ boat, session, status, crew, seats, available, busy, onStatu
  const flags = seats.filter(x => x.medicalFlag).length
  const hasTestSeat = seats.some(x => x.isTest)
 
- const seatColor = (seat: Seat | undefined) => {
+ const seatDot = (seat: Seat | undefined) => {
  if (!seat) return null
- if (seat.bookingStatus === 'no_show') return 'var(--muted)'
- if (seat.bookingStatus === 'pending') return 'var(--text)'
- if (seat.medicalFlag) return 'var(--text)'
- if (seat.insuranceSource === 'none') return 'var(--text)'
- if ((seat.insuranceFlag && !seat.insurancePolicyOnFile) || seat.insuranceSource === 'none' || seat.danPolicyOpen || seat.refresherOpen || seat.minorOpen) return 'var(--text)'
- if (seat.insuranceFlag) return 'var(--muted)' // Police genannt, nur Sichtpruefung offen — nicht gruen, aber kein Alarm
- if (seat.checkedIn) return 'var(--text)'
- return 'var(--text)'
+ const issue = seat.bookingStatus === 'no_show' || seat.medicalFlag || seat.insuranceSource === 'none' || !seat.checkedIn
+ if (issue) return 'var(--flag-alert)'
+ if (seat.bookingStatus === 'pending' || seat.danPolicyOpen || seat.refresherOpen || seat.minorOpen || seat.insuranceFlag) return 'var(--flag-warn)'
+ if (seat.checkedIn) return 'var(--flag-ok)'
+ return 'var(--flag-neutral)'
  }
 
  // Gleiche Zeichen und Farben wie in der Legende; ein Platz kann mehrere Flags haben
  const seatGlyphs = (seat: Seat): { g: string; c: string }[] => {
  const out: { g: string; c: string }[] = []
- if (seat.medicalFlag) out.push({ g: '!', c: 'var(--text)' })
- if (seat.insuranceSource === 'none') out.push({ g: 'N', c: 'var(--text)' })
- else if (seat.insuranceFlag) out.push({ g: 'P', c: seat.insurancePolicyOnFile ? 'var(--muted)' : 'var(--text)' })
- if (seat.danPolicyOpen) out.push({ g: '#', c: 'var(--text)' })
- if (seat.refresherOpen) out.push({ g: 'R', c: 'var(--text)' })
- if (seat.minorOpen) out.push({ g: '18', c: 'var(--text)' })
+ if (seat.medicalFlag) out.push({ g: '!', c: 'var(--flag-alert)' })
+ if (seat.insuranceSource === 'none') out.push({ g: 'N', c: 'var(--flag-alert)' })
+ else if (seat.insuranceFlag) out.push({ g: 'P', c: seat.insurancePolicyOnFile ? 'var(--flag-neutral)' : 'var(--flag-warn)' })
+ if (seat.danPolicyOpen) out.push({ g: '#', c: 'var(--flag-warn)' })
+ if (seat.refresherOpen) out.push({ g: 'R', c: 'var(--flag-warn)' })
+ if (seat.minorOpen) out.push({ g: '18', c: 'var(--flag-warn)' })
  return out
  }
 
@@ -1440,7 +1433,7 @@ function BoatCard({ boat, session, status, crew, seats, available, busy, onStatu
  borderRadius: 'var(--radius-card)', overflow: 'hidden',
  }}>
  <div style={{ padding: '16px 20px', borderBottom: '1px solid rgba(255,255,255,.07)', display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
- <span style={{ fontSize: '14px', fontWeight: 500, letterSpacing: '.08em', textTransform: 'uppercase', color: meta.color, background: meta.bg, padding: '4px 10px', borderRadius: 'var(--radius-control)', whiteSpace: 'nowrap' }}>{meta.label}</span>
+ <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '14px', fontWeight: 500, letterSpacing: '.08em', textTransform: 'uppercase', color: meta.color, background: meta.bg, border: '1px solid var(--line)', padding: '4px 10px', borderRadius: 'var(--radius-control)', whiteSpace: 'nowrap' }}><span aria-hidden style={{ width: '7px', height: '7px', borderRadius: '50%', background: meta.color }} />{meta.label}</span>
  <div>
  <div style={{ fontSize: '15px', fontWeight: 500, color: s.text }}>
  {boat.name} <span style={{ fontSize: '14px', fontWeight: 500, color: s.muted }}>· {session === 'night' ? ' NIGHT' : session.toUpperCase()}</span>
@@ -1485,8 +1478,8 @@ function BoatCard({ boat, session, status, crew, seats, available, busy, onStatu
  {/* Sitzplätze */}
  {positions.map((p, i) => {
  const seat = seats[i]
- const c = seatColor(seat)
- if (!c) {
+ const dot = seatDot(seat)
+ if (!dot) {
  return <circle key={i} cx={p.x} cy={p.y} r="8" fill="none" stroke="var(--muted)" strokeWidth="1.2" strokeDasharray="3,2" opacity="0.4" />
  }
  const labelBelow = p.y > 100
@@ -1503,10 +1496,10 @@ function BoatCard({ boat, session, status, crew, seats, available, busy, onStatu
  {/* Invisible hit area covering circle + name label */}
  <rect x={p.x - 40} y={p.y - 25} width={80} height={65} fill="transparent" />
  <title>{`${seat.name} — ${seat.bookingStatus === 'pending' ? 'UNPAID — ' : seat.bookingStatus === 'no_show' ? 'NO-SHOW — ' : seat.bookingStatus === 'completed' ? 'completed — ' : ''}${seat.medicalFlag ? 'medical flag' : seat.checkedIn ? 'checked in' : 'check-in pending'}${seat.insuranceSource === 'none' ? ' · no insurance' : seat.insuranceFlag ? ' · insurance proof to check' : seat.insuranceSource === 'azd_day' ? ' · DAN day cover' : seat.insuranceSource === 'ssi' ? ' · SSI course insurance' : ''}${seat.isTest ? ' (TEST)' : ''}`}</title>
- <circle cx={p.x} cy={p.y} r="12" fill={c} opacity="0.85" />
- <ellipse cx={p.x} cy={p.y + (labelBelow ? 12 : 12)} rx="4.5" ry="4.5" fill={c} opacity="0.5" />
- <text x={p.x} y={labelBelow ? p.y + 30 : p.y - 13} textAnchor="middle" fontSize="13" fill={c} fontWeight="500" fontFamily="var(--font-geist-sans), sans-serif">{shortName(seat.name)}{seatGlyphs(seat).map((f, fi) => <tspan key={fi} dx="3" fill={f.c} fontWeight="500">{f.g}</tspan>)}</text>
- {seatGlyphs(seat)[0] && <text x={p.x} y={p.y + 4} textAnchor="middle" fontSize="12" fill="var(--on-accent)" fontWeight="500" fontFamily="var(--font-geist-sans), sans-serif">{seatGlyphs(seat)[0].g}</text>}
+ <circle cx={p.x} cy={p.y} r="12" fill="#121214" stroke="rgba(255,255,255,0.92)" strokeWidth="1.4" />
+ <circle cx={p.x + 9} cy={p.y - 8} r="3.5" fill={dot} />
+ <text x={p.x} y={labelBelow ? p.y + 30 : p.y - 13} textAnchor="middle" fontSize="13" fill="#f5f5f6" fontWeight="500" fontFamily="var(--font-geist-sans), sans-serif">{shortName(seat.name)}{seatGlyphs(seat).map((f, fi) => <tspan key={fi} dx="3" fill={f.c} fontWeight="500">{f.g}</tspan>)}</text>
+ {seatGlyphs(seat)[0] && <text x={p.x} y={p.y + 4} textAnchor="middle" fontSize="12" fill={dot} fontWeight="500" fontFamily="var(--font-geist-sans), sans-serif">{seatGlyphs(seat)[0].g}</text>}
  </g>
  )
  })}
@@ -1580,27 +1573,29 @@ function BoatCard({ boat, session, status, crew, seats, available, busy, onStatu
  style={{
  cursor: 'pointer', fontFamily: 'inherit',
  fontSize: '14px',
- color: seat.medicalFlag ? 'var(--text)' : ((seat.insuranceFlag && !seat.insurancePolicyOnFile) || seat.insuranceSource === 'none' || seat.danPolicyOpen || seat.refresherOpen || seat.minorOpen) ? 'var(--text)' : seat.insuranceFlag ? 'var(--muted)' : seat.checkedIn ? 'var(--text)' : 'var(--text)',
+ color: 'var(--text)',
  padding: '3px 10px', borderRadius: 'var(--radius-control)',
- background: 'color-mix(in srgb, var(--text) 6%, transparent)',
- border: `1px solid ${seat.medicalFlag ? 'var(--line)' : ((seat.insuranceFlag && !seat.insurancePolicyOnFile) || seat.insuranceSource === 'none' || seat.danPolicyOpen || seat.refresherOpen || seat.minorOpen) ? 'var(--line)' : 'var(--line)'}`,
+ background: 'var(--chip)',
+ border: '1px solid var(--line)',
+ display: 'inline-flex', alignItems: 'center', gap: '6px',
  }}>
+ <span aria-hidden style={{ width: '7px', height: '7px', borderRadius: '50%', background: seatDot(seat) ?? 'var(--flag-neutral)', flexShrink: 0 }} />
  {seat.checkedIn ? 'In' : 'Due'} {shortName(seat.name)}
- {seat.bookingStatus === 'pending' && <span title="Booking not paid yet (pending)" style={{ marginLeft: '5px', fontSize: '14px', fontWeight: 500, color: 'var(--text)', background: 'transparent', border: '1px solid var(--line)', borderRadius: 'var(--radius-control)', padding: '0 4px' }}>UNPAID</span>}
- {seat.bookingStatus === 'no_show' && <span title="Marked as no-show" style={{ marginLeft: '5px', fontSize: '14px', fontWeight: 500, color: 'var(--text)', background: 'transparent', border: '1px solid var(--line)', borderRadius: 'var(--radius-control)', padding: '0 4px' }}>NO-SHOW</span>}
+ {seat.bookingStatus === 'pending' && <span title="Booking not paid yet (pending)" style={{ fontSize: '14px', fontWeight: 500, color: 'var(--flag-warn)' }}>UNPAID</span>}
+ {seat.bookingStatus === 'no_show' && <span title="Marked as no-show" style={{ fontSize: '14px', fontWeight: 500, color: 'var(--flag-alert)' }}>NO-SHOW</span>}
  {seat.placeholder && <span title="Seat reserved, guest details not entered yet" style={{ marginLeft: '5px', fontSize: '14px', color: 'var(--muted)' }}>(reserved)</span>}
  {/* Versicherung: = Nachweis noch zu sichten, = gar keine.
  Beides muss der Empfang sehen, bevor der Gast an Bord geht. */}
- {seat.insuranceSource === 'none' ? <span title="No insurance declared" style={{ marginLeft: '4px', color: 'var(--text)' }}>No cover</span>
- : seat.insuranceFlag ? <span title={seat.insurancePolicyOnFile ? 'Own policy on file — look at proof' : 'Insurance proof to check — no policy number yet'} style={{ marginLeft: '4px', color: seat.insurancePolicyOnFile ? 'var(--muted)' : 'var(--text)' }}>Proof</span>
- : seat.insuranceSource === 'azd_day' ? <span title={seat.danPolicyOpen ? 'DAN day cover bought with us — DAN policy number still to be entered' : 'DAN day cover bought with us — policy number recorded'} style={{ marginLeft: '4px', color: seat.danPolicyOpen ? 'var(--text)' : 'var(--text)' }}>D</span>
- : seat.insuranceSource === 'ssi' ? <span title="SSI insurance included in the course — not DAN" style={{ marginLeft: '4px', color: 'var(--text)' }}>S</span>
+ {seat.insuranceSource === 'none' ? <span title="No insurance declared" style={{ color: 'var(--flag-alert)' }}>No cover</span>
+ : seat.insuranceFlag ? <span title={seat.insurancePolicyOnFile ? 'Own policy on file — look at proof' : 'Insurance proof to check — no policy number yet'} style={{ color: seat.insurancePolicyOnFile ? 'var(--flag-neutral)' : 'var(--flag-warn)' }}>Proof</span>
+ : seat.insuranceSource === 'azd_day' ? <span title={seat.danPolicyOpen ? 'DAN day cover bought with us — DAN policy number still to be entered' : 'DAN day cover bought with us — policy number recorded'} style={{ color: seat.danPolicyOpen ? 'var(--flag-warn)' : 'var(--flag-ok)' }}>D</span>
+ : seat.insuranceSource === 'ssi' ? <span title="SSI insurance included in the course — not DAN" style={{ color: 'var(--flag-ok)' }}>S</span>
  : null}
  {seat.slot?.customers?.last_dive_date && needsRefresher(seat.slot.customers.last_dive_date)
- ? <span title="Over a year since last dive — refresher required" style={{ marginLeft: '4px', color: 'var(--text)' }}>Refresher</span>
+ ? <span title="Over a year since last dive — refresher required" style={{ color: 'var(--flag-warn)' }}>Refresher</span>
  : null}
  {seat.slot?.is_minor
- ? <span title={seat.minorOpen ? `Under 18 (${seat.minorInfo ?? ''}) — acknowledge in the profile` : `Under 18 (${seat.minorInfo ?? ''}) — acknowledged`} style={{ marginLeft: '4px', color: seat.minorOpen ? 'var(--text)' : 'var(--text)', fontSize: '14px', fontWeight: 500 }}>18</span>
+ ? <span title={seat.minorOpen ? `Under 18 (${seat.minorInfo ?? ''}) — acknowledge in the profile` : `Under 18 (${seat.minorInfo ?? ''}) — acknowledged`} style={{ color: seat.minorOpen ? 'var(--flag-warn)' : 'var(--flag-ok)', fontSize: '14px', fontWeight: 500 }}>18</span>
  : null}
  {seat.isTest ? ' ·TEST' : ''}
  </button>

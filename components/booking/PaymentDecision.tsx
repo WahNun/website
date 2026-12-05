@@ -197,7 +197,7 @@ export default function PaymentDecision({ bookingIds, onDone, compact, sendReque
  )}
  {err && <div style={{ fontSize: '14px', color: 'var(--text)', margin: '6px 0 10px' }}>Not saved: {err}. What was saved before stays saved. Please try again.</div>}
  <button type="button" disabled={!ready || busy} onClick={save}
- style={{ width: '100%', marginTop: '8px', padding: '12px', borderRadius: 'var(--radius-control)', border: 'none', background: ready && !busy ? s.accent : 'rgba(255,255,255,.08)', color: ready && !busy ? 'var(--bg)' : s.muted, fontWeight: 500, fontSize: '14px', cursor: ready && !busy ? 'pointer' : 'default', fontFamily: 'inherit' }}>
+ style={{ width: '100%', marginTop: '8px', padding: '12px', borderRadius: 'var(--radius-control)', border: 'none', background: ready && !busy ? s.accent : 'rgba(255,255,255,.08)', color: ready && !busy ? 'var(--on-accent)' : s.muted, fontWeight: 500, fontSize: '14px', cursor: ready && !busy ? 'pointer' : 'default', fontFamily: 'inherit' }}>
  {busy ? 'Saving…' : ready ? 'Save payment status' : `Missing: ${missing.join(' · ')}`}
  </button>
  </div>

@@ -690,11 +690,12 @@ function RequestPanel({ booking, childBookings, onChanged }: { booking: Booking;
  )
 }
 
-function PaymentBadge({ state, size = 11 }: { state?: PaymentState | null; size?: number }) {
+function PaymentBadge({ state, size = 14 }: { state?: PaymentState | null; size?: number }) {
  if (!state) return null
- const c = PAYMENT_STATE_COLOR[state] ?? '#aaa'
+ const c = PAYMENT_STATE_COLOR[state] ?? 'var(--flag-neutral)'
  return (
- <span title="Payment state (from payments & refunds ledger)" style={{ padding: '2px 8px', borderRadius: 'var(--radius-control)', fontSize: `${size}px`, fontWeight: 500, border: `1px solid ${c}55`, background: `${c}1f`, color: c, whiteSpace: 'nowrap' }}>
+ <span title="Payment state (from payments & refunds ledger)" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '2px 8px', borderRadius: 'var(--radius-control)', fontSize: `${Math.max(size, 14)}px`, fontWeight: 500, border: '1px solid var(--line)', background: 'var(--chip)', color: c, whiteSpace: 'nowrap' }}>
+ <span aria-hidden style={{ width: '7px', height: '7px', borderRadius: '50%', background: c, flexShrink: 0 }} />
  {PAYMENT_STATE_LABEL[state] ?? state}
  </span>
  )
@@ -2243,8 +2244,9 @@ export default function FrontOfficeBookings({ focusBookingId, embedded = false, 
  <td style={{ padding: '8px 10px', color: s.muted, fontSize: '14px', whiteSpace: 'nowrap' }}>{pmLabel(b)}</td>
  <td style={{ padding: '8px 10px', color: s.text, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>{fmtAmount(b.amount, b.currency)}</td>
  <td style={{ padding: '8px 10px' }}>
- <span style={{ padding: '2px 7px', borderRadius: 'var(--radius-control)', fontSize: '14px', fontWeight: 500, background: b.checkin_completed_at ? 'transparent' : 'rgba(255,255,255,.06)', color: b.checkin_completed_at ? 'var(--text)' : '#888' }}>
- {b.checkin_completed_at ? ' Done' : 'Pending'}
+ <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '2px 7px', borderRadius: 'var(--radius-control)', fontSize: '14px', fontWeight: 500, background: 'var(--chip)', border: '1px solid var(--line)', color: b.checkin_completed_at ? 'var(--flag-ok)' : 'var(--flag-alert)' }}>
+ <span aria-hidden style={{ width: '7px', height: '7px', borderRadius: '50%', background: 'currentColor' }} />
+ {b.checkin_completed_at ? 'Done' : 'Pending'}
  </span>
  </td>
  </tr>
@@ -2425,8 +2427,9 @@ export default function FrontOfficeBookings({ focusBookingId, embedded = false, 
  {/* Check-in status row */}
  <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', fontSize: '14px', alignItems: 'center' }}>
  <span style={{ color: s.muted, flexShrink: 0, minWidth: '64px' }}>Check-in</span>
- <span style={{ padding: '2px 8px', borderRadius: 'var(--radius-control)', fontSize: '14px', fontWeight: 500, background: selected.checkin_completed_at ? 'transparent' : 'rgba(255,255,255,.06)', color: selected.checkin_completed_at ? 'var(--text)' : '#888' }}>
- {selected.checkin_completed_at ? ` ${fmtDateTime(selected.checkin_completed_at)}` : 'Pending'}
+ <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '2px 8px', borderRadius: 'var(--radius-control)', fontSize: '14px', fontWeight: 500, background: 'var(--chip)', border: '1px solid var(--line)', color: selected.checkin_completed_at ? 'var(--flag-ok)' : 'var(--flag-alert)' }}>
+ <span aria-hidden style={{ width: '7px', height: '7px', borderRadius: '50%', background: 'currentColor' }} />
+ {selected.checkin_completed_at ? fmtDateTime(selected.checkin_completed_at) : 'Pending'}
  </span>
  </div>
  {selectedCustomer && (() => {
@@ -3433,7 +3436,7 @@ export default function FrontOfficeBookings({ focusBookingId, embedded = false, 
  Cancel
  </button>
  <button onClick={() => updateSession(sess.id)} disabled={sessEditLoading || editSessForm.isBoatDay === null}
- style={{ flex: 2, padding: '7px', borderRadius: 'var(--radius-control)', border: 'none', background: editSessForm.isBoatDay !== null ? s.accent : 'rgba(255,255,255,.1)', color: editSessForm.isBoatDay !== null ? 'var(--bg)' : s.muted, fontWeight: 500, fontSize: '14px', cursor: editSessForm.isBoatDay !== null ? 'pointer' : 'not-allowed', fontFamily: s.font }}>
+ style={{ flex: 2, padding: '7px', borderRadius: 'var(--radius-control)', border: 'none', background: editSessForm.isBoatDay !== null ? s.accent : 'rgba(255,255,255,.1)', color: editSessForm.isBoatDay !== null ? 'var(--on-accent)' : s.muted, fontWeight: 500, fontSize: '14px', cursor: editSessForm.isBoatDay !== null ? 'pointer' : 'not-allowed', fontFamily: s.font }}>
  {sessEditLoading ? 'Saving…' : 'Update'}
  </button>
  </div>
@@ -3578,7 +3581,7 @@ export default function FrontOfficeBookings({ focusBookingId, embedded = false, 
  Cancel
  </button>
  <button onClick={addSession} disabled={sessAddLoading || sessForm.isBoatDay === null}
- style={{ flex: 2, padding: '8px', borderRadius: 'var(--radius-control)', border: 'none', background: sessForm.isBoatDay !== null ? s.accent : 'rgba(255,255,255,.15)', color: sessForm.isBoatDay !== null ? 'var(--bg)' : s.muted, fontWeight: 500, fontSize: '14px', cursor: sessForm.isBoatDay !== null ? 'pointer' : 'not-allowed', fontFamily: s.font, opacity: sessAddLoading ? .6 : 1 }}>
+ style={{ flex: 2, padding: '8px', borderRadius: 'var(--radius-control)', border: 'none', background: sessForm.isBoatDay !== null ? s.accent : 'rgba(255,255,255,.15)', color: sessForm.isBoatDay !== null ? 'var(--on-accent)' : s.muted, fontWeight: 500, fontSize: '14px', cursor: sessForm.isBoatDay !== null ? 'pointer' : 'not-allowed', fontFamily: s.font, opacity: sessAddLoading ? .6 : 1 }}>
  {sessAddLoading ? 'Saving…' : 'Save'}
  </button>
  </div>
@@ -3649,7 +3652,7 @@ export default function FrontOfficeBookings({ focusBookingId, embedded = false, 
  setAddSelectedId('')
  setAddItemDate('')
  }}
- style={{ padding: '8px 14px', borderRadius: 'var(--radius-control)', border: 'none', background: canAdd ? s.accent : 'rgba(255,255,255,.1)', color: canAdd ? 'var(--bg)' : s.muted, fontWeight: 500, fontSize: '14px', cursor: canAdd ? 'pointer' : 'not-allowed', fontFamily: s.font, whiteSpace: 'nowrap' }}>
+ style={{ padding: '8px 14px', borderRadius: 'var(--radius-control)', border: 'none', background: canAdd ? s.accent : 'rgba(255,255,255,.1)', color: canAdd ? 'var(--on-accent)' : s.muted, fontWeight: 500, fontSize: '14px', cursor: canAdd ? 'pointer' : 'not-allowed', fontFamily: s.font, whiteSpace: 'nowrap' }}>
  + Add
  </button>
  </div>
@@ -3750,7 +3753,7 @@ export default function FrontOfficeBookings({ focusBookingId, embedded = false, 
  {addMsg && <div style={{ fontSize: '14px', color: addMsg.startsWith('') ? 'var(--text)' : 'var(--text)' }}>{addMsg}</div>}
 
  <button onClick={saveAddItems} disabled={addLoading || addCart.length === 0}
- style={{ padding: '10px', borderRadius: 'var(--radius-control)', border: 'none', background: addCart.length > 0 ? s.accent : 'rgba(255,255,255,.1)', color: addCart.length > 0 ? 'var(--bg)' : s.muted, fontWeight: 500, fontSize: '14px', cursor: addCart.length > 0 ? 'pointer' : 'not-allowed', fontFamily: s.font, opacity: addLoading ? .6 : 1 }}>
+ style={{ padding: '10px', borderRadius: 'var(--radius-control)', border: 'none', background: addCart.length > 0 ? s.accent : 'rgba(255,255,255,.1)', color: addCart.length > 0 ? 'var(--on-accent)' : s.muted, fontWeight: 500, fontSize: '14px', cursor: addCart.length > 0 ? 'pointer' : 'not-allowed', fontFamily: s.font, opacity: addLoading ? .6 : 1 }}>
  {addLoading ? 'Creating…' : `Save & Create Booking${addCart.length > 0 ? ` (€${((addCart.reduce((s, i) => s + i.price_cents, 0) * ((selected.group_size ?? 1) > 1 && selectedDivers.length > 0 ? (addPersonMode === 'some' ? addPersonIds.size : selected.group_size) : 1)) / 100).toFixed(2)})` : ''}`}
  </button>
  </div>
@@ -3785,7 +3788,7 @@ export default function FrontOfficeBookings({ focusBookingId, embedded = false, 
  <div style={{ fontSize: '14px', color: s.muted }}>
  <span style={{ color: 'var(--text)' }}>{entry.old_value}</span>
  {' '}
- <span style={{ color: '#88ff88' }}>{entry.new_value}</span>
+ <span style={{ color: 'var(--flag-ok)' }}>{entry.new_value}</span>
  </div>
  )}
  {entry.changed_by_email ? (
@@ -3828,11 +3831,12 @@ export default function FrontOfficeBookings({ focusBookingId, embedded = false, 
  style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 13px', background: 'transparent', border: 'none', cursor: 'pointer', fontFamily: s.font, gap: '8px' }}>
  <span style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
  <span style={{ fontSize: '14px', fontWeight: 500, color: s.text }}>{name}</span>
- <span style={{ flexShrink: 0, padding: '3px 9px', borderRadius: 'var(--radius-control)', fontSize: '14px', fontWeight: 500,
- background: ciDone ? 'transparent' : ciStarted ? 'transparent' : 'rgba(255,255,255,.05)',
- color: ciDone ? 'var(--text)' : ciStarted ? 'var(--text)' : '#888',
- border: `1px solid ${ciDone ? 'var(--line)' : ciStarted ? 'var(--line)' : 'rgba(255,255,255,.1)'}` }}>
- {ciDone ? ' Check-in' : ciStarted ? ' In progress' : 'No check-in'}
+ <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', flexShrink: 0, padding: '3px 9px', borderRadius: 'var(--radius-control)', fontSize: '14px', fontWeight: 500,
+ background: 'var(--chip)',
+ color: ciDone ? 'var(--flag-ok)' : ciStarted ? 'var(--flag-warn)' : 'var(--flag-alert)',
+ border: '1px solid var(--line)' }}>
+ <span aria-hidden style={{ width: '7px', height: '7px', borderRadius: '50%', background: 'currentColor' }} />
+ {ciDone ? 'Check-in' : ciStarted ? 'In progress' : 'No check-in'}
  </span>
  </span>
  <span style={{ fontSize: '14px', color: s.muted }}>{isOpen ? '' : ''}</span>

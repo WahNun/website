@@ -95,7 +95,7 @@ export default function OpenPayments({ rollDateStr, isToday, simulationMode, rel
  <div>paid {eur(r.paid)}</div>
  </div>
  <div style={{ textAlign: 'right', minWidth: '88px' }}>
- <div style={{ fontSize: '14px', fontWeight: 500, letterSpacing: '.08em', color: 'var(--text)' }}>{r.state === 'deposit' ? 'BALANCE DUE' : 'UNPAID'}</div>
+ <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '14px', fontWeight: 500, letterSpacing: '.08em', color: r.state === 'deposit' ? 'var(--flag-warn)' : 'var(--flag-alert)' }}><span aria-hidden style={{ width: '7px', height: '7px', borderRadius: '50%', background: 'currentColor' }} />{r.state === 'deposit' ? 'BALANCE DUE' : 'UNPAID'}</div>
  <div style={{ fontSize: '17px', fontWeight: 500, color: 'var(--text)' }}>{eur(r.due)}</div>
  </div>
  <button type="button" onClick={() => onOpen(r.bookingId)} style={{ background: 'color-mix(in srgb, var(--text) 12%, transparent)', border: '1px solid color-mix(in srgb, var(--text) 40%, transparent)', color: s.accent, borderRadius: 'var(--radius-control)', padding: '6px 12px', fontSize: '14px', fontWeight: 500, cursor: 'pointer', whiteSpace: 'nowrap', fontFamily: s.font }}>Take payment </button>

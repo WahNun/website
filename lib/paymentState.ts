@@ -16,8 +16,8 @@ export const PAYMENT_STATE_LABEL: Record<PaymentState, string> = {
   refund_pending: 'Refund pending', partially_refunded: 'Partially refunded', fully_refunded: 'Fully refunded',
 }
 export const PAYMENT_STATE_COLOR: Record<PaymentState, string> = {
-  unpaid: '#ff6464', deposit: '#ffd080', paid: '#4ade80', overpaid: '#a78bfa',
-  refund_pending: '#6ec1ff', partially_refunded: '#ffa030', fully_refunded: '#8a8f99',
+  unpaid: 'var(--flag-alert)', deposit: 'var(--flag-warn)', paid: 'var(--flag-ok)', overpaid: 'var(--flag-warn)',
+  refund_pending: 'var(--flag-warn)', partially_refunded: 'var(--flag-warn)', fully_refunded: 'var(--flag-neutral)',
 }
 
 export function derivePaymentState(d: { amountCents: number; paidCents: number; refundCommittedCents: number; refundOpenCents?: number }): PaymentState {
